@@ -1,5 +1,4 @@
 let transactions = new Array();
-let chart;
 
 const form = document.getElementById('transaction-form');
 const list = document.getElementById('transaction-list');
@@ -7,20 +6,8 @@ const balanceEl = document.getElementById('balance');
 const incomeEl = document.getElementById('income');
 const expenseEl = document.getElementById('expense');
 const adviceEl = document.getElementById('assistant-advice');
-
-function initChart() {
-    const ctx = document.getElementById('financeChart').getContext('2d');
-    chart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: new Array('الدخل', 'المصاريف'),
-            datasets: new Array({
-                data: new Array(0, 0),
-                backgroundColor: new Array('#2ecc71', '#e74c3c')
-            })
-        }
-    });
-}
+const donutChart = document.getElementById('donutChart');
+const chartPercent = document.getElementById('chartPercent');
 
 function updateDashboard() {
     const income = transactions
@@ -37,10 +24,21 @@ function updateDashboard() {
     incomeEl.innerText = `${income.toFixed(2)} دج`;
     expenseEl.innerText = `${expense.toFixed(2)} دج`;
 
-    chart.data.datasets.at(0).data = new Array(income, expense);
-    chart.update();
-
+    updateDonutChart(income, expense);
     generateAdvice(income, expense, balance);
+}
+
+function updateDonutChart(income, expense) {
+    const total = income + expense;
+    if (total === 0) {
+        donutChart.style.background = 'conic-gradient(#e0e0e0 0% 100%)';
+        chartPercent.innerText = '0%';
+        return;
+    }
+
+    const incomePct = (income / total) * 100;
+    donutChart.style.background = `conic-gradient(#2ecc71 0% ${incomePct}%, #e74c3c ${incomePct}% 100%)`;
+    chartPercent.innerText = `${Math.round(incomePct)}% دخل`;
 }
 
 function generateAdvice(income, expense, balance) {
@@ -81,5 +79,3 @@ form.addEventListener('submit', (e) => {
     updateDashboard();
     form.reset();
 });
-
-initChart();
