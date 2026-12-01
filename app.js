@@ -1,4 +1,4 @@
-let transactions = [];
+let transactions = new Array();
 let chart;
 
 const form = document.getElementById('transaction-form');
@@ -13,11 +13,11 @@ function initChart() {
     chart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['الدخل', 'المصاريف'],
-            datasets: [{
-                data:,
-                backgroundColor: ['#2ecc71', '#e74c3c']
-            }]
+            labels: new Array('الدخل', 'المصاريف'),
+            datasets: new Array({
+                data: new Array(0, 0),
+                backgroundColor: new Array('#2ecc71', '#e74c3c')
+            })
         }
     });
 }
@@ -37,11 +37,9 @@ function updateDashboard() {
     incomeEl.innerText = `${income.toFixed(2)} دج`;
     expenseEl.innerText = `${expense.toFixed(2)} دج`;
 
-    // تحديث الرسم البياني
-    chart.data.datasets[0].data = [income, expense];
+    chart.data.datasets.at(0).data = new Array(income, expense);
     chart.update();
 
-    // منطق المساعد المالي لتقديم نصيحة تلقائية
     generateAdvice(income, expense, balance);
 }
 
