@@ -1,0 +1,8 @@
+{
+  "name": "Financial Dashboard Assistant",
+  "short_name": "مساعدي المالي",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#3498db"
+}
